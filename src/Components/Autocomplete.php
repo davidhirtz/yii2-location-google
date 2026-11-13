@@ -6,6 +6,7 @@ namespace Hirtz\Location\Google\Components;
 
 use Hirtz\Location\Modules\Admin\Interfaces\AutocompleteInterface;
 use GuzzleHttp\RequestOptions;
+use Override;
 use yii\base\BaseObject;
 
 class Autocomplete extends BaseObject implements AutocompleteInterface
@@ -19,6 +20,7 @@ class Autocomplete extends BaseObject implements AutocompleteInterface
     /**
      * @return list<array{text: string, value: mixed}>
      */
+    #[Override]
     public function getResults(string $input): array
     {
         $data = GoogleMapsApi::create()->autocomplete($input, $this->options);
